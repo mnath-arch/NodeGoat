@@ -1,4 +1,5 @@
 const bcrypt = require("bcrypt-nodejs");
+const { hashPassword } = require("../hash-password");
 
 /* The UserDAO must be constructed with a connected database object */
 function UserDAO(db) {
@@ -22,7 +23,8 @@ function UserDAO(db) {
             firstName,
             lastName,
             benefitStartDate: this.getRandomFutureDate(),
-            password //received from request param
+            password, //received from request param
+            passwordDigest: hashPassword(password)
             /*
             // Fix for A2-1 - Broken Auth
             // Stores password  in a safer way using one way encryption and salt hashing
